@@ -86,6 +86,7 @@ The following automated security tests were completed:
 | Journey completion before driver acceptance | Passed |
 
 Overall automated security testing result: 7 out of 7 tests passed.
+Additional automated validation tests were performed, bringing the total security testing result to 15 out of 15 passed.
 
 These results show that the contract correctly rejected the tested invalid operations and enforced the expected access restrictions.
 

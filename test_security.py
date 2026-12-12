@@ -113,6 +113,83 @@ test(
     booking_id
 )
 
+# Additional validation tests
+
+admin = w3.eth.accounts[0]
+verified_driver = w3.eth.accounts[2]
+
+zero_address = bytes(32)
+registered_driver = bytes.fromhex(
+    verified_driver[2:]
+).rjust(32, b"\x00")
+
+completed_id = (1).to_bytes(32, "big")
+cancelled_id = (2).to_bytes(32, "big")
+
+test(
+    "Invalid driver address",
+    "registerDriver(address)",
+    admin,
+    "Invalid driver address",
+    zero_address
+)
+
+test(
+    "Duplicate driver registration",
+    "registerDriver(address)",
+    admin,
+    "Driver already registered",
+    registered_driver
+)
+
+test(
+    "Accepting completed booking",
+    "acceptBooking(uint256)",
+    verified_driver,
+    "Booking not available",
+    completed_id
+)
+
+test(
+    "Accepting cancelled booking",
+    "acceptBooking(uint256)",
+    verified_driver,
+    "Booking not available",
+    cancelled_id
+)
+
+test(
+    "Cancelling completed booking",
+    "cancelBooking(uint256)",
+    passenger,
+    "Cannot cancel this booking",
+    completed_id
+)
+
+test(
+    "Invalid booking ID during acceptance",
+    "acceptBooking(uint256)",
+    verified_driver,
+    "Invalid booking ID",
+    invalid_id
+)
+
+test(
+    "Invalid booking ID during completion",
+    "completeJourney(uint256)",
+    passenger,
+    "Invalid booking ID",
+    invalid_id
+)
+
+test(
+    "Invalid booking ID during cancellation",
+    "cancelBooking(uint256)",
+    passenger,
+    "Invalid booking ID",
+    invalid_id
+)
+
 print("======================================")
 print(f"Security tests passed: {passed}/{total}")
 print("======================================")
